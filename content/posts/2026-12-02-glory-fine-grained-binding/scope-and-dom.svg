@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="title desc">
+  <title id="title">同一次挂载的作用域树与 DOM 树</title>
+  <desc id="desc">Counter 作用域拥有 count 和文本绑定。绿色虚线表示绑定以实例号和槽号命中 span 里的文本。DOM 中还有一个按钮和静态加号。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#086454"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e333a }
+    .heading { font-size: 23px; font-weight: 700 }
+    .code { font: 18px Consolas, "SFMono-Regular", monospace }
+    .label { font-size: 17px }
+    .edge { stroke: #82939a; stroke-width: 2; fill: none; stroke-linejoin: round }
+    .target { fill: #d9f0e7; stroke: #14725e; stroke-width: 1.5 }
+    .signal { fill: #075c4d; font-weight: 700 }
+  </style>
+  <rect x="1" y="1" width="638" height="378" rx="14" fill="#f8f9f5" stroke="#ced8d3"/>
+  <text x="29" y="43" class="heading">作用域树</text>
+  <text x="388" y="43" class="heading">宿主节点树 · DOM</text>
+  <path d="M29 58h219m140 0h223" stroke="#b8c7c2"/>
+
+  <text x="36" y="99" class="label">上层作用域</text>
+  <path d="M44 108v33h18" class="edge"/>
+  <rect x="62" y="119" width="184" height="45" rx="7" fill="#e7edef" stroke="#98a9ae"/>
+  <text x="78" y="147" class="code">Counter Scope</text>
+  <path d="M82 164v104h16m-16-66h16" class="edge"/>
+  <rect x="98" y="181" width="147" height="42" rx="7" fill="#fff" stroke="#acbabe"/>
+  <text x="112" y="208" class="code">count · Cage</text>
+  <rect x="98" y="245" width="147" height="46" rx="7" class="target"/>
+  <text x="124" y="274" class="label signal">文本绑定</text>
+
+  <text x="396" y="99" class="code">div.counter</text>
+  <path d="M403 109v200h24m-24-154h24" class="edge"/>
+  <text x="435" y="161" class="code">span.value</text>
+  <path d="M447 173v75h24" class="edge"/>
+  <rect x="471" y="244" width="140" height="47" rx="7" class="target"/>
+  <text x="485" y="274" class="code signal">#text "0"</text>
+  <text x="435" y="314" class="code">button</text>
+  <path d="M447 323v23h25" class="edge"/>
+  <text x="480" y="352" class="code">#text "+"</text>
+
+  <path d="M246 268h222" stroke="#f8f9f5" stroke-width="7"/>
+  <path d="M246 268h222" stroke="#086454" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="320" y="254" text-anchor="middle" class="label signal">实例号 + 槽号</text>
+</svg>
