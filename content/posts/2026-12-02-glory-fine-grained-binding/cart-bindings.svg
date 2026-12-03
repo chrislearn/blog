@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="410" viewBox="0 0 600 410" role="img" aria-labelledby="title desc">
+  <title id="title">一行商品在作用域树和 DOM 树里的样子</title>
+  <desc id="desc">商品行作用域拥有数量、小计和两个文本绑定。两条虚线从文本绑定分别指向 DOM 树中的数量文本 2 和小计文本 60。静态书名和按钮也在同一行的 DOM 中。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#0b695a"/></marker>
+  </defs>
+  <style>
+    text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#20363a}
+    .head{font-size:23px;font-weight:700}.body{font-size:18px}.note{font-size:16px;fill:#455d60}
+    .code{font-family:Consolas,monospace;font-size:20px}.branch{fill:none;stroke:#94a6a5;stroke-width:2}
+    .bind{fill:#def2ea;stroke:#4d9082}.wire{fill:none;stroke:#0b695a;stroke-width:2.5;stroke-dasharray:6 5;marker-end:url(#arrow)}
+  </style>
+  <rect x="1" y="1" width="598" height="408" rx="14" fill="#f8f9f5" stroke="#cad6d2"/>
+  <text x="25" y="40" class="head">作用域树</text><text x="331" y="40" class="head">浏览器的 DOM 树</text>
+  <path d="M25 55h216m90 0h241" stroke="#bdcbc7"/>
+  <text x="29" y="86" class="body">购物车作用域</text><text x="333" y="86" class="body">商品行 div</text>
+  <path d="M39 96v32h17M74 150v166h19M74 175h19m-19 25h19m-19 43h19" class="branch"/>
+  <rect x="56" y="106" width="175" height="44" rx="7" fill="#e9eeee" stroke="#9badad"/>
+  <text x="72" y="134" class="body">BookLine 作用域</text>
+  <text x="99" y="181" class="body">数量 2</text><text x="99" y="205" class="note">小计缓存 60</text>
+  <rect x="92" y="222" width="134" height="43" rx="7" class="bind"/>
+  <rect x="92" y="295" width="134" height="43" rx="7" class="bind"/>
+  <text x="112" y="250" class="body">数量绑定</text><text x="112" y="323" class="body">小计绑定</text>
+  <path d="M343 96v260h16M343 129h16m-16 70h16m-16 83h16" class="branch"/>
+  <text x="367" y="135" class="body">书名与单价</text>
+  <text x="367" y="203" class="body">数量 span</text>
+  <path d="M381 212v31h24" class="branch"/>
+  <text x="367" y="287" class="body">小计 span</text>
+  <path d="M381 293v23h24" class="branch"/>
+  <text x="367" y="362" class="body">按钮「+1」</text>
+  <rect x="405" y="222" width="165" height="43" rx="7" class="bind"/>
+  <rect x="405" y="295" width="165" height="43" rx="7" class="bind"/>
+  <text x="422" y="250" class="code">#text "2"</text><text x="422" y="323" class="code">#text "60"</text>
+  <path d="M228 243h175m-175 73h175" fill="none" stroke="#f8f9f5" stroke-width="6"/>
+  <path d="M228 243h174" class="wire"/><path d="M228 316h174" class="wire"/>
+  <path d="M26 382h43" class="wire"/><text x="82" y="388" class="note">实例和槽号指向已保存的节点（图中省略外层标签）</text>
+</svg>
